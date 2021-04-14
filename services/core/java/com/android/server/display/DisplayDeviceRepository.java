@@ -186,7 +186,7 @@ class DisplayDeviceRepository implements DisplayAdapter.Listener {
             int diff = device.mDebugLastLoggedDeviceInfo.diff(info);
             if (diff == 0) {
                 Slog.i(TAG, "Display device same: " + info);
-            } else if (diff == DisplayDeviceInfo.DIFF_STATE) {
+            } else if (DEBUG && diff == DisplayDeviceInfo.DIFF_STATE) {
                 Slog.i(TAG, "Display device changed state: \"" + info.name
                         + "\", " + Display.stateToString(info.state));
             } else if (diff == DisplayDeviceInfo.DIFF_ROTATION) {
@@ -205,7 +205,7 @@ class DisplayDeviceRepository implements DisplayAdapter.Listener {
                     Slog.i(TAG, "Display device changed committed state: \"" + info.name
                             + "\", " + Display.stateToString(info.committedState));
                 }
-            } else if (diff != DisplayDeviceInfo.DIFF_HDR_SDR_RATIO) {
+            } else if (DEBUG && diff != DisplayDeviceInfo.DIFF_HDR_SDR_RATIO) {
                 Slog.i(TAG, "Display device changed: " + info);
             }
 
